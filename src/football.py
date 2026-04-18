@@ -25,3 +25,11 @@ def find_smallest_score_difference_from_file(filepath):
     with open(filepath) as f:
         lines = f.readlines()
     return find_team_with_smallest_score_difference(lines)
+
+def get_scores_for_team(team, filepath):
+    parsed_data = [parse_line(line) for line in open(filepath)]
+    parsed_data = [x for x in parsed_data if x is not None]
+    for record in parsed_data:
+        if record['team'] == team:
+            return record
+    return None

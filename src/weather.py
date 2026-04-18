@@ -25,3 +25,12 @@ def find_smallest_spread_from_file(filepath):
     with open(filepath) as f:
         lines = f.readlines()
     return find_day_with_smallest_spread(lines)
+
+def get_weather_for_day(day, filepath):
+    parsed_data = [parse_line(line) for line in open(filepath)]
+    parsed_data = [x for x in parsed_data if x is not None]
+    for record in parsed_data:
+        if record['day'] == day:
+            return record
+    return None
+

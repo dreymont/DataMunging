@@ -1,4 +1,7 @@
-from src.football import parse_line, subtract_scores, find_team_with_smallest_score_difference, find_smallest_score_difference_from_file
+from src.football import (parse_line, subtract_scores,
+                          find_team_with_smallest_score_difference,
+                          find_smallest_score_difference_from_file,
+                          get_scores_for_team)
 
 def test_parse_line_returns_team_for_against():
     line = "    1. Arsenal         38    26   9   3    79  -  36    87"
@@ -60,3 +63,7 @@ def test_football_from_file():
     assert result['team'] == 'Aston_Villa'
 
 
+def test_get_scores_for_team():
+
+    result = get_scores_for_team("Newcastle", 'src/football.dat')
+    assert result ==  {'team': 'Newcastle', 'for': 74, 'against': 52}
