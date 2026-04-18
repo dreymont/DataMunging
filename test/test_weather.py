@@ -1,4 +1,4 @@
-from src.weather import parse_line, subtract_temperatures, find_day_with_smallest_spread, find_smallest_spread_from_file
+from src.weather import parse_line, subtract_temperatures, find_day_with_smallest_spread, find_smallest_spread_from_file, get_weather_for_day
 
 def test_parse_line_returns_day_max_min():
     line = "   1  88    59    74          53.8"
@@ -56,5 +56,11 @@ def test_find_day_with_smallest_spread_with_header_and_footer():
 def test_weather_from_file():
     result = find_smallest_spread_from_file("src/weather.dat")
     assert result['day'] == 14
+
+
+def test_weather_for_file():
+
+    result = get_weather_for_day(1, 'src/weather.dat')
+    assert result == {'day': 1, 'max': 88, 'min': 59}
 
 
